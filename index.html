@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ارسم وخمّن | غرفة خاصة</title>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-:root{--bg:#0b1020;--panel:#141b31;--accent:#7c5cff;--cyan:#2dd4bf;--text:#f7f8ff;--muted:#9aa6c4;--danger:#ff6680}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 10%,#24335f 0,#0b1020 42%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}.wrap{max-width:1160px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#bd8cff);display:grid;place-items:center;font-size:24px}.brand h1{margin:0;font-size:22px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.card{background:#141b31ee;border:1px solid #ffffff14;border-radius:20px;padding:18px}.setup{max-width:520px;margin:50px auto}.fields{display:grid;gap:12px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}input,select,button{font:inherit;border-radius:12px}input,select{width:100%;padding:12px;border:1px solid #ffffff18;background:#0d1427;color:var(--text);outline:none}button{border:0;padding:12px 14px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(135deg,var(--accent),#a16dff);color:#fff}.secondary{background:#273250;color:#e8ebfa}.success{background:#118d7c;color:#fff}.danger{background:#9d2c4d;color:#fff}.code{font-size:24px;letter-spacing:5px;text-align:center;background:#0b1224;padding:10px;border-radius:12px;color:var(--cyan);font-weight:bold}.status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:10px}.dot{width:9px;height:9px;border-radius:50%;background:var(--danger)}.dot.on{background:var(--cyan)}.turn{display:flex;justify-content:space-between;background:#202b49;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:13px}.word{color:#ffd56b;font-weight:bold}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}.colors{display:flex;gap:6px}.color{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid transparent}.color.active{border-color:#fff;outline:2px solid var(--accent)}.size{width:90px}.canvasbox{background:#fff;border-radius:16px;overflow:hidden}.canvasbox canvas{display:block;width:100%;height:auto;touch-action:none}.guess-actions{display:flex;gap:8px;margin-top:10px}.guess-actions button{flex:1}.players{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}.player{display:flex;justify-content:space-between;background:#202a46;padding:10px 12px;border-radius:12px;font-size:13px}.chat{height:320px;display:flex;flex-direction:column}.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:8px}.msg{background:#222d4b;padding:8px 10px;border-radius:10px;font-size:12px}.chatform{display:flex;gap:6px}.notice{background:#31294d;color:#dcd5ff;padding:10px 12px;border-radius:12px;font-size:12px;margin-bottom:10px}.small{color:var(--muted);font-size:11px;margin-top:8px}.hidden{display:none!important}@media(max-width:850px){.grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+:root{--bg:#0b1020;--panel:#141b31;--accent:#7c5cff;--cyan:#2dd4bf;--text:#f7f8ff;--muted:#9aa6c4;--danger:#ff6680}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 10%,#24335f 0,#0b1020 42%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}.wrap{max-width:1160px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#bd8cff);display:grid;place-items:center;font-size:24px}.brand h1{margin:0;font-size:22px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.card{background:#141b31ee;border:1px solid #ffffff14;border-radius:20px;padding:18px}.setup{max-width:520px;margin:50px auto}.fields{display:grid;gap:12px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}input,select,button{font:inherit;border-radius:12px}input,select{width:100%;padding:12px;border:1px solid #ffffff18;background:#0d1427;color:var(--text);outline:none}button{border:0;padding:12px 14px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(135deg,var(--accent),#a16dff);color:#fff}.secondary{background:#273250;color:#e8ebfa}.success{background:#118d7c;color:#fff}.danger{background:#9d2c4d;color:#fff}.code{font-size:22px;letter-spacing:4px;text-align:center;background:#0b1224;padding:10px;border-radius:12px;color:var(--cyan);font-weight:bold}.status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:10px}.dot{width:9px;height:9px;border-radius:50%;background:var(--danger)}.dot.on{background:var(--cyan)}.turn{display:flex;justify-content:space-between;background:#202b49;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:13px}.word{color:#ffd56b;font-weight:bold}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}.colors{display:flex;gap:6px}.color{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid transparent}.color.active{border-color:#fff;outline:2px solid var(--accent)}.size{width:90px}.canvasbox{background:#fff;border-radius:16px;overflow:hidden}.canvasbox canvas{display:block;width:100%;height:auto;touch-action:none}.guess-actions{display:flex;gap:8px;margin-top:10px}.guess-actions button{flex:1}.players{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}.player{display:flex;justify-content:space-between;background:#202a46;padding:10px 12px;border-radius:12px;font-size:13px}.chat{height:320px;display:flex;flex-direction:column}.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:8px}.msg{background:#222d4b;padding:8px 10px;border-radius:10px;font-size:12px}.chatform{display:flex;gap:6px}.notice{background:#31294d;color:#dcd5ff;padding:10px 12px;border-radius:12px;font-size:12px;margin-bottom:10px}.small{color:var(--muted);font-size:11px;margin-top:8px}.hidden{display:none!important}@media(max-width:850px){.grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><div class="logo">✏️</div><div><h1>ارسم وخمّن</h1><p>غرفة بسيطة ليك أنت وصاحبك</p></div></div>
+    <div class="brand"><div class="logo">✏️</div><div><h1>ارسم وخمّن</h1><p>غرفة خاصة عبر Firebase</p></div></div>
   </header>
 
   <section id="setup" class="card setup">
@@ -19,8 +18,8 @@
     <div class="fields">
       <div><label>اسمك</label><input id="name" maxlength="16" placeholder="مثلاً: يوسف"></div>
       <div class="row2">
-        <div><label>كود الغرفة</label><input id="room" maxlength="10" placeholder="مثلاً: 7788"></div>
-        <div><label>رمز سري (4 أرقام)</label><input id="pin" maxlength="6" placeholder="مثلاً: 1234"></div>
+        <div><label>كود الغرفة</label><input id="room" maxlength="12" placeholder="مثلاً: 7788"></div>
+        <div><label>رمز سري</label><input id="pin" maxlength="8" placeholder="مثلاً: 1234"></div>
       </div>
       <div class="row2">
         <button id="create" class="primary">إنشاء غرفتي</button>
@@ -33,7 +32,7 @@
   <section id="game" class="hidden">
     <div class="grid">
       <main class="card">
-        <div class="status"><span id="dot" class="dot"></span><span id="connText">جارٍ الاتصال…</span><span id="role" style="margin-right:auto"></span></div>
+        <div class="status"><span id="dot" class="dot"></span><span id="connText">متصل بقاعدة البيانات</span><span id="role" style="margin-right:auto"></span></div>
         <div id="info" class="notice"></div>
         <div class="turn"><span id="turnText">بانتظار بدء الجولة</span><span id="word" class="word"></span></div>
         <div class="toolbar">
@@ -77,30 +76,28 @@
 </div>
 
 <script>
+const DB_URL = 'https://draw-guess-cade2-default-rtdb.europe-west1.firebasedatabase.app';
+
 const $ = id => document.getElementById(id);
 const words = ['قطة','بيت','شمس','سيارة','بيتزا','شجرة','قمر','نظارة','سمكة','روبوت','كرة','هاتف','طائرة'];
-const PEER_CFG = { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] } };
-const PREFIX = 'RWX-SIMPLE-';
+const clientId = Math.random().toString(36).slice(2, 10);
 
-let peer, conn, isHost = false, myName = '', room = '', pin = '';
+let isHost = false, myName = '', room = '', pin = '', roomKey = '';
 let drawing = false, last = null, pen = '#111827', color = '#111827', size = 7;
-let drawer = false, round = 0, word = '', started = false;
+let drawer = false, round = 0, word = '', started = false, lastClearSeq = 0, seenEvents = new Set();
 
 const canvas = $('board'), ctx = canvas.getContext('2d');
 ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 const isDrawer = () => isHost ? drawer : !drawer;
-const send = data => { if (conn && conn.open) conn.send({ pin, ...data }); };
-const addMsg = (who, text) => { const d = document.createElement('div'); d.className = 'msg'; d.innerHTML = `<b>${esc(who)}</b>: ${esc(text)}`; $('msgs').appendChild(d); $('msgs').scrollTop = 99999; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const addMsg = (who, text) => { const d = document.createElement('div'); d.className = 'msg'; d.innerHTML = `<b>${esc(who)}</b>: ${esc(text)}`; $('msgs').appendChild(d); $('msgs').scrollTop = 99999; };
 
-function openGame() {
-  $('setup').classList.add('hidden');
-  $('game').classList.remove('hidden');
-  $('me').textContent = myName + ' (أنت)';
-  $('codeBox').textContent = `${room} / ${pin}`;
-  $('info').textContent = isHost ? 'أنت المضيف. انتظر دخول صاحبك بنفس الكود والرمز السري.' : 'تم إرسال الطلب. انتظر المضيف.';
-  render();
-}
+const api = (path, method = 'GET', body = null) =>
+  fetch(`${DB_URL}/rooms/${roomKey}/${path}.json`, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined
+  }).then(r => r.json());
 
 function render() {
   const mine = isDrawer();
@@ -112,81 +109,138 @@ function render() {
   canvas.style.cursor = (started && mine) ? 'crosshair' : 'default';
 }
 
-function startRound() {
+async function startRound() {
   if (!isHost) return;
   drawer = (round % 2 === 0);
   round++;
   started = true;
   word = words[Math.floor(Math.random() * words.length)];
+  const clearSeq = Date.now();
+  lastClearSeq = clearSeq;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  send({ type: 'round', drawer, round, word: drawer ? word : '' });
+  await api('state', 'PUT', { pin, drawer, round, word, started, clearSeq, hostName: myName });
   render();
 }
 
-function bindConn(c) {
-  conn = c;
-  c.on('open', () => {
-    $('dot').classList.add('on');
-    $('connText').textContent = 'متصل';
-    send({ type: 'hello', name: myName });
-  });
-  c.on('data', m => {
-    if (!m || m.pin !== pin) { if (isHost) c.close(); return; } // يرفض أي غريب بنفس الكود
-    if (m.type === 'hello') {
-      $('friend').textContent = m.name || 'صاحبك';
-      $('friendState').textContent = 'متصل';
-      if (isHost) {
-        if (!started) startRound();
-        else send({ type: 'round', drawer, round, word: drawer ? word : '' });
-      }
-    }
-    if (m.type === 'round') { drawer = m.drawer; round = m.round; word = m.word || ''; started = true; ctx.clearRect(0,0,canvas.width,canvas.height); render(); }
-    if (m.type === 'draw') { ctx.strokeStyle = m.c; ctx.lineWidth = m.s; ctx.beginPath(); ctx.moveTo(m.px,m.py); ctx.lineTo(m.x,m.y); ctx.stroke(); }
-    if (m.type === 'clear') ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (m.type === 'chat') addMsg(m.name, m.text);
-    if (m.type === 'correct' && isHost) { addMsg('النظام', (m.name||'صاحبك') + ' قال صح 🎉'); send({ type: 'sys', text: (m.name||'صاحبك') + ' قال صح 🎉' }); startRound(); }
-    if (m.type === 'sys') addMsg('النظام', m.text);
-  });
-  c.on('close', () => { $('dot').classList.remove('on'); $('connText').textContent = 'انقطع الاتصال'; });
+async function pushEvent(type, payload) {
+  await api('events', 'POST', { id: `${Date.now()}-${Math.random().toString(36).slice(2,6)}`, sender: clientId, type, ...payload });
 }
 
-function readInputs() {
+async function syncLoop() {
+  try {
+    const data = await api('');
+    if (!data || data.pin !== pin) return;
+    $('dot').classList.add('on');
+
+    const players = data.players || {};
+    const other = Object.values(players).find(p => p.id !== clientId);
+    if (other) { $('friend').textContent = other.name || 'صاحبك'; $('friendState').textContent = 'متصل'; }
+
+    if (data.state) {
+      if (data.state.clearSeq && data.state.clearSeq > lastClearSeq) {
+        lastClearSeq = data.state.clearSeq;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      drawer = !!data.state.drawer;
+      round = data.state.round || 0;
+      word = data.state.word || '';
+      started = !!data.state.started;
+      render();
+    }
+
+    const events = data.events || {};
+    for (const [k, ev] of Object.entries(events)) {
+      if (!ev || seenEvents.has(k)) continue;
+      seenEvents.add(k);
+      if (ev.sender === clientId) continue;
+      if (ev.type === 'draw') { ctx.strokeStyle = ev.c; ctx.lineWidth = ev.s; ctx.beginPath(); ctx.moveTo(ev.px, ev.py); ctx.lineTo(ev.x, ev.y); ctx.stroke(); }
+      if (ev.type === 'chat') addMsg(ev.name, ev.text);
+      if (ev.type === 'sys') addMsg('النظام', ev.text);
+      if (ev.type === 'correct' && isHost) {
+        const txt = (ev.name || 'صاحبك') + ' قال صح 🎉';
+        addMsg('النظام', txt);
+        await pushEvent('sys', { text: txt });
+        await startRound();
+      }
+    }
+  } catch {}
+}
+
+async function enterRoom(hostMode) {
   myName = $('name').value.trim() || 'لاعب';
   room = $('room').value.trim().toUpperCase();
   pin = $('pin').value.trim();
-  if (!room || !pin) { $('msg').textContent = 'اكتب كود الغرفة والرمز السري معاً.'; return false; }
-  return true;
+  if (!room || !pin) { $('msg').textContent = 'اكتب كود الغرفة والرمز السري.'; return; }
+
+  isHost = hostMode;
+  roomKey = `${room}_${pin}`.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+  const existing = await api('');
+  if (hostMode && existing && existing.pin && existing.pin !== pin) {
+    $('msg').textContent = 'الغرفة موجودة برمز سري مختلف، غيّر الكود.';
+    return;
+  }
+  if (!hostMode && (!existing || existing.pin !== pin)) {
+    $('msg').textContent = 'تأكد من الكود والرمز السري وأن صاحبك أنشأ الغرفة.';
+    return;
+  }
+
+  if (hostMode && !existing) {
+    await api('', 'PUT', { pin, createdAt: Date.now() });
+  }
+  await api(`players/${clientId}`, 'PUT', { id: clientId, name: myName, at: Date.now() });
+
+  $('setup').classList.add('hidden');
+  $('game').classList.remove('hidden');
+  $('me').textContent = myName + ' (أنت)';
+  $('codeBox').textContent = `${room} / ${pin}`;
+  $('info').textContent = hostMode ? 'أنت المضيف. اضغط تبديل الدور أو انتظر صاحبك.' : 'تم الدخول إلى الغرفة المشتركة.';
+
+  if (hostMode && (!existing || !existing.state)) await startRound();
+  await syncLoop();
+  setInterval(syncLoop, 450);
 }
 
-$('create').onclick = () => {
-  if (!readInputs()) return;
-  isHost = true;
-  peer = new Peer(PREFIX + room, PEER_CFG);
-  peer.on('open', openGame);
-  peer.on('connection', bindConn);
-  peer.on('error', () => $('msg').textContent = 'الكود مستخدم الآن، غيّر كود الغرفة.');
-};
-
-$('join').onclick = () => {
-  if (!readInputs()) return;
-  isHost = false;
-  peer = new Peer(undefined, PEER_CFG);
-  peer.on('open', () => { openGame(); bindConn(peer.connect(PREFIX + room, { reliable: true })); });
-  peer.on('error', () => $('msg').textContent = 'تأكد من الكود وأن صاحبك أنشأ الغرفة.');
-};
+$('create').onclick = () => enterRoom(true);
+$('join').onclick = () => enterRoom(false);
 
 const pos = e => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * canvas.width / r.width, y: (e.clientY - r.top) * canvas.height / r.height }; };
 canvas.onpointerdown = e => { if (!started || !isDrawer()) return; drawing = true; last = pos(e); };
-canvas.onpointermove = e => { if (!drawing || !last) return; const p = pos(e); ctx.strokeStyle = color; ctx.lineWidth = size; ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); send({ type:'draw', x:p.x, y:p.y, px:last.x, py:last.y, c:color, s:size }); last = p; };
+canvas.onpointermove = e => {
+  if (!drawing || !last) return;
+  const p = pos(e);
+  ctx.strokeStyle = color; ctx.lineWidth = size; ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+  pushEvent('draw', { x: p.x, y: p.y, px: last.x, py: last.y, c: color, s: size });
+  last = p;
+};
 ['pointerup','pointerleave','pointercancel'].forEach(ev => canvas.addEventListener(ev, () => { drawing = false; last = null; }));
 
-$('clear').onclick = () => { if (started && isDrawer()) { ctx.clearRect(0,0,canvas.width,canvas.height); send({ type:'clear' }); } };
+$('clear').onclick = async () => {
+  if (!started || !isDrawer()) return;
+  const clearSeq = Date.now();
+  lastClearSeq = clearSeq;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  await api('state/clearSeq', 'PUT', clearSeq);
+};
 document.querySelectorAll('.color').forEach(b => b.onclick = () => { document.querySelectorAll('.color').forEach(x => x.classList.remove('active')); b.classList.add('active'); pen = b.dataset.c; color = (size === 25) ? '#fff' : pen; });
 $('size').onchange = e => { size = +e.target.value; color = (size === 25) ? '#fff' : pen; };
 $('switch').onclick = startRound;
-$('correct').onclick = () => { if (!started || isDrawer()) return; addMsg('النظام', myName + ' قال صح 🎉'); if (isHost) { send({ type:'sys', text:myName+' قال صح 🎉' }); startRound(); } else send({ type:'correct', name:myName }); };
+$('correct').onclick = async () => {
+  if (!started || isDrawer()) return;
+  const txt = myName + ' قال صح 🎉';
+  addMsg('النظام', txt);
+  if (isHost) { await pushEvent('sys', { text: txt }); await startRound(); }
+  else await pushEvent('correct', { name: myName });
+};
 $('wrong').onclick = () => addMsg('النظام', 'لسه بنخمّن');
-$('chatForm').onsubmit = e => { e.preventDefault(); const t = $('chatInput').value.trim(); if (!t) return; addMsg(myName, t); send({ type:'chat', name:myName, text:t }); $('chatInput').value = ''; };
+$('chatForm').onsubmit = async e => {
+  e.preventDefault();
+  const t = $('chatInput').value.trim();
+  if (!t) return;
+  addMsg(myName, t);
+  await pushEvent('chat', { name: myName, text: t });
+  $('chatInput').value = '';
+};
 </script>
 </body>
 </html>
