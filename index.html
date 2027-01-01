@@ -12,8 +12,7 @@
 <section id="setup" class="card setup"><h2>ابدأ غرفة لعب</h2><div class="fields"><div class="field full"><label>اسمك</label><input id="name" maxlength="18" placeholder="مثلاً: يوسف"></div><div class="field"><label>إنشاء غرفة جديدة</label><button id="create" class="primary">إنشاء غرفة</button></div><div class="field"><label>الانضمام بكود</label><input id="room" maxlength="8" placeholder="كود الغرفة"><button id="join" class="secondary" style="margin-top:7px">انضمام</button></div></div><p class="hint">شارك كود الغرفة مع صاحبك. لا تحتاجان إلى حساب.</p><div id="setupMsg" class="small"></div></section>
 <section id="game" class="hidden"><div class="grid"><main class="card"><div class="status"><span id="dot" class="dot"></span><span id="connection">بانتظار الاتصال…</span><span id="route" class="small" style="margin:0"></span><span style="margin-right:auto" id="role"></span></div><div id="roomInfo" class="notice"></div><div class="turn"><span id="turnText">الدور لم يبدأ بعد</span><span id="word" class="word"></span></div><div class="toolbar"><button id="clear" class="secondary">مسح</button><div class="colors"><button class="color active" data-color="#111827" style="background:#111827"></button><button class="color" data-color="#ef476f" style="background:#ef476f"></button><button class="color" data-color="#118ab2" style="background:#118ab2"></button><button class="color" data-color="#06d6a0" style="background:#06d6a0"></button><button class="color" data-color="#ffd166" style="background:#ffd166"></button></div><select id="size" class="size"><option value="3">رفيع</option><option value="7" selected>متوسط</option><option value="14">عريض</option><option value="25">ممحاة</option></select><button id="switch" class="primary hidden">تبديل الدور</button></div><div class="canvasbox"><canvas id="board" width="900" height="560"></canvas></div><div class="guess-actions"><button id="correct" class="success">✅ صح — بدّل الدور</button><button id="wrong" class="danger">❌ لا، كمّل الرسم</button></div></main><aside class="side"><div class="card"><h3>👥 اللاعبون</h3><div class="players"><div class="player"><span id="me">أنت</span><span class="me">متصل</span></div><div id="friend" class="player"><span>صاحبك</span><span class="small" style="margin:0">بانتظار الدخول</span></div></div><div class="row"><div id="code" class="code" style="flex:1">——</div><button id="copy" class="secondary copy">نسخ</button></div><p class="small">أرسل الكود لصاحبك ليدخل الغرفة.</p></div><div class="card chat"><h3>💬 الشات</h3><div id="messages" class="messages"></div><form id="chatform" class="chatform"><input id="chatinput" maxlength="180" placeholder="اكتب رسالة…"><button class="primary">إرسال</button></form></div></aside></div></section></div>
 <script>
-// ضع بيانات خادم TURN هنا عند توفرها، واتركها كما هي لاختبار STUN فقط
-const TURN_CONFIG = null; // مثال: { urls: ['turn:HOST:3478?transport=udp'], username: 'USER', credential: 'PASS' }
+const TURN_CONFIG = null;
 
 const PEER_CFG = {
   config: {
@@ -57,38 +56,72 @@ function detectRoute(c){
 function ready(){
   showGame();
   $('me').textContent=myName+' (أنت)';
-  setStatus(false,isHost?'شارك الكود مع صاحبك':'جارٍ الاتصال…');
-  if(isHost){$('roomInfo').innerHTML='أنت صاحب الغرفة. شارك الكود: <b>'+roomCode+'</b>';renderRole()}
-  else{$('roomInfo').textContent='تم دخول الغرفة. انتظر صاحبك يبدأ الجولة.';renderRole()}
+  setStatus(false,isHost?'شارك الكود مع صاحبك':'جارٍ الاتصال بالغرفة…');
+  if(isHost){
+    $('roomInfo').innerHTML='أنت صاحب الغرفة. شارك الكود: <b>'+roomCode+'</b>';
+    renderRole();
+  }else{
+    $('roomInfo').textContent='تم فتح الغرفة. جاري مزامنة الجولة مع المضيف…';
+    renderRole();
+  }
 }
 
 function attachConn(c){
   conn=c;
   clearTimeout(joinTimer);
-  conn.on('open',()=>{
+  c.on('open',()=>{
     setStatus(true,'متصل');
     detectRoute(c);
     $('friend').innerHTML='<span>'+esc(otherName||'صاحبك')+'</span><span class="me">متصل</span>';
     send('hello');
-    if(!isHost)send('join');
+    if(!isHost){
+      $('roomInfo').textContent='متصل بالمضيف. بانتظار بدء الجولة…';
+      send('join');
+    }
   });
-  conn.on('data',handle);
-  conn.on('close',()=>{setStatus(false,'انقطع الاتصال');setRoute('');drawing=false;last=null});
-  conn.on('error',err=>{setStatus(false,'خطأ: '+(err?.type||'اتصال'))});
+  c.on('data',handle);
+  c.on('close',()=>{
+    setStatus(false,'انقطع الاتصال');
+    setRoute('');
+    drawing=false;
+    last=null;
+  });
+  c.on('error',err=>{
+    setStatus(false,'خطأ: '+(err?.type||'اتصال'));
+  });
 }
 
 function handle(m){
+  if(!m||!m.type)return;
   if(m.type==='hello'){
     otherName=m.name||'صاحبك';
     $('friend').innerHTML='<span>'+esc(otherName)+'</span><span class="me">متصل</span>';
-    if(isHost&&roundStarted){send('state',{drawer,word:drawer?word:'',round,roundStarted})}
+    if(isHost){
+      if(!roundStarted)beginRound(true);
+      else send('state',{drawer,word:drawer?word:'',round,roundStarted});
+    }
   }
   if(m.type==='join'&&isHost){
     if(!roundStarted)beginRound(true);
     else send('state',{drawer,word:drawer?word:'',round,roundStarted});
   }
-  if(m.type==='state'){drawer=m.drawer;round=m.round;word=m.word||'';roundStarted=!!m.roundStarted;renderRole()}
-  if(m.type==='round'){drawer=m.drawer;round=m.round;word=m.word||'';roundStarted=true;ctx.clearRect(0,0,canvas.width,canvas.height);renderRole()}
+  if(m.type==='state'){
+    drawer=!!m.drawer;
+    round=m.round||1;
+    word=m.word||'';
+    roundStarted=true;
+    $('roomInfo').textContent='تمت مزامنة الجولة.';
+    renderRole();
+  }
+  if(m.type==='round'){
+    drawer=!!m.drawer;
+    round=m.round||1;
+    word=m.word||'';
+    roundStarted=true;
+    $('roomInfo').textContent='بدأت الجولة رقم '+round;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    renderRole();
+  }
   if(m.type==='draw')drawLine(m.x,m.y,m.px,m.py,m.c,m.s);
   if(m.type==='clear')ctx.clearRect(0,0,canvas.width,canvas.height);
   if(m.type==='chat')addMsg(m.name,m.text);
